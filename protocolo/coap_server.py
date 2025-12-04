@@ -72,3 +72,4 @@ class CoapServer(Resource):
         """Auxiliar para identificar a thread em que o CoAP está sendo executado"""
         if self._running_future:
             return self._running_future.get_loop()
+        return None
