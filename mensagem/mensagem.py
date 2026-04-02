@@ -1,5 +1,4 @@
 import json
-import time
 
 
 class Mensagem:
@@ -9,30 +8,46 @@ class Mensagem:
         self.origem = origem
         self.destino = destino
         self.conteudo = conteudo
+        self.metadata = {}
 
     def to_json_string(self) -> str:
         """Converte os dados do objeto em uma string json"""
-        json_str = {
+        return json.dumps({
             "acao": self.acao,
             "origem": self.origem,
             "destino": self.destino,
-            "conteudo": self.conteudo
-        }
-        return json.dumps(json_str)
+            "conteudo": self.conteudo,
+            "metadata": self.metadata
+        })
 
     @classmethod
     def from_json_string(cls, json_str: str):
         """Converte uma string json em um objeto Mensagem"""
         json_obj = json.loads(json_str)
-        return cls(
+        msg = cls(
             acao=json_obj["acao"],
             origem=json_obj["origem"],
             destino=json_obj["destino"],
             conteudo=json_obj["conteudo"]
         )
+        msg.metadata = json_obj.get("metadata", {})
+        return msg
 
-    def adicionar_timestamp_ao_metadata(self, campo: str):
-        """Adiciona um timestamp ao campo 'metadata' dentro do conteúdo da mensagem."""
-        metadata = self.conteudo.get("metadata", {})
-        metadata[campo] = int(time.time() * 1000)
-        self.conteudo["metadata"] = metadata
+    def get_acao(self) -> str:
+        return self.acao
+
+    def get_origem(self) -> str:
+        return self.origem
+
+    def get_destino(self) -> str:
+        return self.destino
+
+    def get_conteudo(self) -> dict:
+        return self.conteudo
+
+    def get_metadata(self) -> dict:
+        return self.metadata
+
+    def adicionar_ao_metadata(self, campo: str, valor):
+        """Adiciona um campo e valor ao 'metadata' da mensagem."""
+        self.metadata[campo] = valor

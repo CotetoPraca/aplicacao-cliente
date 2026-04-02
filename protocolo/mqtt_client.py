@@ -1,3 +1,4 @@
+import time
 from typing import Callable
 
 import paho.mqtt.client as mqtt
@@ -64,7 +65,7 @@ class MqttClient:
         if topico is None:
             topico = self._topico_barramento
 
-        message.adicionar_timestamp_ao_metadata("timestamp_cliente_msg_enviada")
+        message.adicionar_ao_metadata("timestamp_cliente_msg_enviada", int(time.time() * 1000))
 
         message_string = message.to_json_string()
         self.client.publish(topico, message_string)

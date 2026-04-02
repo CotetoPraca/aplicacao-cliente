@@ -1,4 +1,6 @@
 import asyncio
+import time
+
 import aiocoap
 from aiocoap import Message, CREATED, POST, Context
 from aiocoap.resource import Resource, Site
@@ -58,7 +60,7 @@ class CoapServer(Resource):
     @classmethod
     async def post(cls, msg: Mensagem) -> None:
         """Realiza a requisição POST ao servidor CoAP do S3B"""
-        msg.adicionar_timestamp_ao_metadata("timestamp_cliente_msg_enviada")
+        msg.adicionar_ao_metadata("timestamp_cliente_msg_enviada", int(time.time() * 1000))
         request = Message(code=POST, uri="coap://localhost:5683/coap/barramento", payload=msg.to_json_string().encode())
         try:
             client_context = await Context.create_client_context()
