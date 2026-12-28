@@ -1,0 +1,27 @@
+coap:
+  client:
+    retry:
+      max_attempts: 5
+      delay: 1 # seconds
+    host: 192.168.1.2
+    port: 15684
+    resources:
+      - ["coap", "cliente"]
+
+  s3b:
+    host: 192.168.2.2
+    port: 15683
+    resources: 
+      - ["coap","barramento"]
+
+mqtt:
+  broker:
+    host: 192.168.2.2
+    port: 1883
+  
+  s3b:
+    topic: topico/barramento
+
+  client:
+    id: aplicacao_cliente_mqtt
+    topic: topico/cliente

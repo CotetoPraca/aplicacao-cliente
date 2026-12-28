@@ -6,10 +6,16 @@ class CustomLogger:
     @staticmethod
     def get_dynamic_origin():
         """Obtém o nome do módulo ou função de onde o logger foi chamado."""
-        frame = inspect.currentframe().f_back.f_back
-        module = inspect.getmodule(frame)
-        function_name = frame.f_code.co_name
-        instance = frame.f_locals.get('self', None)
+        stack = inspect.stack()
+
+        if len(stack) < 3:
+            return "UnknowOrigin"
+        
+        caller = stack[2].frame
+
+        module = inspect.getmodule(caller)
+        function_name = caller.f_code.co_name
+        instance = caller.f_locals.get("self")
 
         module_name = module.__name__ if module else "UnkownModule"
         class_name = instance.__class__.__name__ if instance else None

@@ -48,6 +48,15 @@ class Mensagem:
     def get_metadata(self) -> dict:
         return self.metadata
 
-    def adicionar_ao_metadata(self, campo: str, valor):
+    def adicionar_ao_metadata(self, campo: str, valor) -> None:
         """Adiciona um campo e valor ao 'metadata' da mensagem."""
         self.metadata[campo] = valor
+
+    def copiar_metadata_de(self, outra: Mensagem) -> None:
+        """
+        Copia o metadta de outra mensagem.
+        Sobrescreve chaves existentes ou adiciona novas.
+
+        :param outra: Objeto Mensagem cujo metadata será copiado.
+        """
+        self.metadata.update(outra.get_metadata())

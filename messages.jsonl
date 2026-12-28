@@ -1,0 +1,2 @@
+{"acao": "CONSULTAR_MOEDA", "origem": "", "destino": "", "conteudo": {"moedaReferencia": "CAD", "moedaDestino": "BRL", "valorAConverter": 1.0}, "metadata": {}}
+{"acao": "CONSULTAR_ACAO", "origem": "", "destino": "", "conteudo": {"simboloAcao": "IBM"}, "metadata": {}}

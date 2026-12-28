@@ -1,0 +1,7 @@
+{"acao": "START_SYSTEM", "origem": "topico/cliente", "destino": "topico/embarcado", "conteudo": {}, "metadata": {}}
+{"acao": "STATUS_INQUIRY", "origem": "topico/cliente", "destino": "topico/embarcado", "conteudo": {}, "metadata": {}}
+{"acao": "SENSOR_INQUIRY", "origem": "topico/cliente", "destino": "topico/embarcado", "conteudo": {"sensor": "S01"}, "metadata": {}}
+{"acao": "FLOW_RATE", "origem": "topico/cliente", "destino": "topico/embarcado", "conteudo": {}, "metadata": {}}
+{"acao": "STOP_VALVES", "origem": "topico/cliente", "destino": "topico/embarcado", "conteudo": {}, "metadata": {}}
+{"acao": "MANUAL_CONTROL", "origem": "topico/cliente", "destino": "topico/embarcado", "conteudo": {"pontos": "+V01,+V02,-V03"}, "metadata": {}}
+{"acao": "STOP_SYSTEM", "origem": "topico/cliente", "destino": "topico/embarcado", "conteudo": {}, "metadata": {}}
